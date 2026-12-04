@@ -37,8 +37,13 @@ def output_dir() -> str:
     if os.path.isdir("/output"):
         return "/output"
     fallback = os.path.join(os.getcwd(), "output")
-    os.makedirs(fallback, exist_ok=True)
-    return fallback
+    try:
+        os.makedirs(fallback, exist_ok=True)
+        return fallback
+    except OSError:
+        import tempfile
+
+        return tempfile.mkdtemp(prefix="rintik-output-")
 
 
 def main() -> int:
